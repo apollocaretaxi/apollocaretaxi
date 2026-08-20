@@ -371,10 +371,37 @@
     /* Footer */
     .footer {
       background-color: #090d16;
-      color: #64748b;
+      color: #94a3b8;
       text-align: center;
-      padding: 30px 0;
-      font-size: 0.85rem;
+      padding: 40px 0 30px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .footer-info {
+      margin-bottom: 20px;
+    }
+    .footer-company-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .footer-text {
+      margin-bottom: 4px;
+    }
+    .footer-link {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-link:hover {
+      color: #f59e0b;
+    }
+    .footer-copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      font-size: 0.8rem;
+      color: #64748b;
     }
 
     /* Responsive Design */
@@ -553,7 +580,7 @@
 
       <div class="developer-card">
         <div class="developer-img-box">
-          <img src="https://lh3.googleusercontent.com/d/1_NJ5R2-UBM651_mf8peXU2yBNp_zjLF1" alt="佐藤 憲一" class="developer-photo" referrerpolicy="no-referrer">
+          <img src="profile.jpg" alt="佐藤 憲一" class="developer-photo">
           <div class="developer-name">佐藤 憲一</div>
           <div class="developer-title">アポロ介護タクシー 代表</div>
         </div>
@@ -590,7 +617,16 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; アポロ介護タクシー All Rights Reserved.</p>
+      <div class="footer-info">
+        <p class="footer-company-name">アポロ介護タクシー</p>
+        <p class="footer-text">代表 佐藤 憲一</p>
+        <p class="footer-text">〒489-0910 愛知県瀬戸市北みずの坂1-7-8</p>
+        <p class="footer-text">TEL: <a href="tel:09090289879" class="footer-link">090-9028-9879</a></p>
+        <p class="footer-text">メール: <a href="mailto:apollocaretaxi@gmail.com" class="footer-link">apollocaretaxi@gmail.com</a></p>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; アポロ介護タクシー All Rights Reserved.</p>
+      </div>
     </div>
   </footer>
 
