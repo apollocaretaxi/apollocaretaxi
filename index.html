@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>介護タクシー事業運営能力養成講座 | アポロ介護タクシー</title>
+  <style>
+    /* Reset & CSS Variables */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --primary-navy: #0f172a;
+      --navy-light: #1e293b;
+      --navy-accent: #334155;
+      --accent-gold: #d97706;
+      --gold-hover: #b45309;
+      --gold-light: #fef3c7;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --border-color: #e2e8f0;
+      --danger-red: #dc2626;
+      --font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Common Typography */
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Common Button */
+    .btn-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 20px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(217, 119, 6, 0.4);
+      transition: all 0.3s ease;
+      text-align: center;
+      border: 2px solid #fef3c7;
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(217, 119, 6, 0.5);
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    }
+
+    /* 1. First View (FV) */
+    .fv {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 60px 0 80px;
+      position: relative;
+      border-bottom: 5px solid var(--accent-gold);
+    }
+    .fv-header-tag {
+      display: inline-block;
+      background-color: var(--gold-light);
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 16px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+    .fv-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .fv-title .highlight {
+      color: #f59e0b;
+      background: linear-gradient(transparent 70%, rgba(245, 158, 11, 0.2) 70%);
+    }
+    .fv-subtitle {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin-bottom: 40px;
+      max-width: 850px;
+    }
+    .fv-subtitle strong {
+      color: #ffffff;
+    }
+    .fv-cta-wrapper {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    /* Section Styling */
+    .section-padding {
+      padding: 80px 0;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title {
+      font-size: 2rem;
+      color: var(--primary-navy);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: var(--accent-gold);
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+    .section-lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    /* 2. Problem Area */
+    .problem-section {
+      background-color: var(--navy-light);
+      color: #ffffff;
+    }
+    .problem-section .section-title {
+      color: #ffffff;
+    }
+    .problem-section .section-title::after {
+      background-color: #f59e0b;
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .problem-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 30px;
+    }
+    .problem-card-title {
+      font-size: 1.3rem;
+      color: #f59e0b;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+    .problem-list {
+      list-style: none;
+    }
+    .problem-list li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      color: #e2e8f0;
+    }
+    .problem-list li::before {
+      content: '✕';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--danger-red);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* 3. Solution Area */
+    .solution-section {
+      background-color: var(--bg-white);
+    }
+    .solution-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 50px;
+    }
+    .solution-text {
+      font-size: 1.15rem;
+      color: #0369a1;
+      line-height: 1.8;
+    }
+    .solution-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .pillar-item {
+      background-color: var(--bg-white);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+    .pillar-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .pillar-1 .pillar-badge { background-color: #fef3c7; color: #b45309; }
+    .pillar-2 .pillar-badge { background-color: #dbeafe; color: #1e40af; }
+    .pillar-3 .pillar-badge { background-color: #dcfce7; color: #15803d; }
+    .pillar-title { font-size: 1.1rem; font-weight: 700; color: var(--primary-navy); }
+
+    /* 4. Benefits Area */
+    .benefits-section {
+      background-color: var(--bg-light);
+    }
+    .benefit-card {
+      background-color: var(--bg-white);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      border-left: 6px solid var(--accent-gold);
+    }
+    .benefit-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .benefit-num {
+      background-color: var(--accent-gold);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+    .benefit-title {
+      font-size: 1.5rem;
+      color: var(--primary-navy);
+    }
+    .benefit-detail-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .benefit-detail-item {
+      background-color: #f8fafc;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #f1f5f9;
+    }
+    .benefit-detail-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 8px;
+    }
+    .benefit-detail-desc {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* 5. Developer Introduction */
+    .developer-section {
+      background-color: var(--bg-white);
+    }
+    .developer-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      background-color: #f8fafc;
+      border-radius: 16px;
+      padding: 40px;
+      border: 1px solid var(--border-color);
+      align-items: center;
+    }
+    .developer-img-box {
+      background-color: var(--navy-accent);
+      border-radius: 12px;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+    }
+    .developer-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 4px solid var(--bg-white);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .developer-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .developer-title {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .developer-bio {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-main);
+    }
+    .developer-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .dev-tag {
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* 6. Closing CTA */
+    .closing-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 80px 0;
+      border-top: 5px solid var(--accent-gold);
+    }
+    .closing-title {
+      font-size: 2rem;
+      color: #fef3c7;
+      margin-bottom: 20px;
+    }
+    .closing-desc {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 750px;
+      margin: 0 auto 40px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #090d16;
+      color: #64748b;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .fv-title { font-size: 1.8rem; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .solution-pillars { grid-template-columns: 1fr; }
+      .developer-card { grid-template-columns: 1fr; }
+      .btn-cta { font-size: 1rem; padding: 16px 24px; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ファーストビュー（FV） -->
+  <section class="fv">
+    <div class="container">
+      <span class="fv-header-tag">【経営者向け】介護タクシー新規参入・持続可能経営ノウハウ</span>
+      <h1 class="fv-title">
+        単なる介護介助スクールではない。<br>
+        運送業としてのガバナンスと圧倒的車内装備で実現する<br>
+        <span class="highlight">『持続可能な強い会社運営』</span>
+      </h1>
+      <p class="fv-subtitle">
+        アポロ介護タクシーの「2年間のコロナ患者搬送実績」と「絶対的なコンプライアンスノウハウ」を凝縮。
+        <strong>『介護タクシー事業運営能力養成講座』</strong>が、貴社の新事業準備と健全な経営基盤づくりをサポートします。
+      </p>
+      <div class="fv-cta-wrapper">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe7ShPFTeUFo7eYsiOxD3-cp8X7FzEMujlbMyQP8zd7kyyH1A/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-cta">無料・約1分｜自社の課題と強みがわかる「ニーズ判定アンケート」に回答する ➔</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 導入・問題提起エリア -->
+  <section class="section-padding problem-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">新事業参入・運営における「経営者のリアルな障壁」</h2>
+        <p class="section-lead" style="color: #cbd5e1;">「とりあえず新規事業として始めたい」その甘い考えが、行政処分や致命的な現場事故を引き起こすリスクに直結します。</p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h3 class="problem-card-title">【準備期の壁】立ち上げ時の迷い</h3>
+          <ul class="problem-list">
+            <li>福祉車両の選定基準や、必要な初期装備、第二種免許の取得ルールが分からない。</li>
+            <li>競合他社に埋もれず、開業初期から「病院や福祉施設から選ばれる」差別化戦略が描けない。</li>
+          </ul>
+        </div>
+
+        <div class="problem-card">
+          <h3 class="problem-card-title">【運営期の壁】コンプライアンス・安全の不安</h3>
+          <ul class="problem-list">
+            <li>点呼義務やアルコールチェック、日常点検などの「運送業特有のコンプライアンス」を徹底できるか不安。</li>
+            <li>万が一の「運輸局による抜き打ち監査」や、点検不備による「30日間の営業停止」などの行政処分リスクに怯えている。</li>
+            <li>階段昇降や寝たきりの移送など、現場の事故リスクをゼロに抑える教育体制がない。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 解決策の提示 -->
+  <section class="section-padding solution-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">講座の存在意義と独自価値</h2>
+        <p class="section-lead">本講座は、単なる介助マニュアルではありません。持続可能で良好な会社経営を確立する「総合運営プログラム」です。</p>
+      </div>
+
+      <div class="solution-box">
+        <p class="solution-text">
+          多くの新規参入事業者が「現場の介助マニュアル」だけで開業し、運行管理の不備による行政処分や、現場事故、他社との価格競争で挫折しています。<br><br>
+          本講座は、運送事業を「持続可能で良好な会社経営」として成立させるために必要な<strong>【攻めの車両・装備戦略】×【守りの安全管理・法令遵守】×【プロの介助技術】</strong>を、実戦から体系化した総合運営プログラムです。
+        </p>
+
+        <div class="solution-pillars">
+          <div class="pillar-item pillar-1">
+            <span class="pillar-badge">攻め</span>
+            <div class="pillar-title">車両・装備戦略</div>
+          </div>
+          <div class="pillar-item pillar-2">
+            <span class="pillar-badge">守り</span>
+            <div class="pillar-title">安全管理・法令遵守</div>
+          </div>
+          <div class="pillar-item pillar-3">
+            <span class="pillar-badge">技術</span>
+            <div class="pillar-title">プロの介助・運用</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 機能とメリット：3大アプローチ -->
+  <section class="section-padding benefits-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">新事業・持続化のための3大アプローチ</h2>
+      </div>
+
+      <!-- メリット1 -->
+      <div class="benefit-card">
+        <div class="benefit-header">
+          <span class="benefit-num">メリット 01</span>
+          <h3 class="benefit-title">【攻めの「車両・装備」戦略】新事業スタートダッシュを支える差別化</h3>
+        </div>
+        <div class="benefit-detail-grid">
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 失敗しない車両選び</div>
+            <div class="benefit-detail-desc">収益性とスペース効率、さらに乗り心地（クッション性）を極限まで両立した車両の導入方法と、中古車市場での入手ノウハウを伝授します。</div>
+          </div>
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 驚異の他社差別化を可能にする内装</div>
+            <div class="benefit-detail-desc">病院やご家族に強烈なインパクトを残す設備を標準装備化。長距離移動顧客を1発でリピーター化します。</div>
+          </div>
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 医療的ケアへの高い適応力</div>
+            <div class="benefit-detail-desc">車内での痰吸引に必要な備品の正しい選定・配置を行い、病院や施設からの指名案件（高単価案件）を確実に獲得する土台を作ります。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- メリット2 -->
+      <div class="benefit-card">
+        <div class="benefit-header">
+          <span class="benefit-num">メリット 02</span>
+          <h3 class="benefit-title">【守りの「安全管理・法令遵守」】行政処分から会社を守る「最強の盾」</h3>
+        </div>
+        <div class="benefit-detail-grid">
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 「点呼義務」の完全マスタリング</div>
+            <div class="benefit-detail-desc">旅客自動車運送事業運輸規則第24条に基づく「乗務前・乗務後点呼」を徹底構築。対面点呼から、柔軟な運営を可能にする「遠隔点呼・IT点呼」の仕組みまでをカバーします。</div>
+          </div>
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 虚偽・改ざんの徹底排除と記録管理</div>
+            <div class="benefit-detail-desc">監査において、点呼の不実施よりも重罪（事業許可取り消しリスク）となる「記録の改ざん・不記載」を完全に防ぎ、安全を証明する唯一の公式書類「点呼記録簿」の1年間保管ルールを社内に浸透させます。</div>
+          </div>
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 「日常・法定点検」の仕組み化</div>
+            <div class="benefit-detail-desc">ドライバーによる毎日1回の「日常点検（15項目）」と、プロによる3ヶ月に1度の「法定点検（50項目以上、点検整備記録簿の2年間保存）」を仕組み化。30日間の営業停止処分や整備不良事故を未然に防ぎます。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- メリット3 -->
+      <div class="benefit-card">
+        <div class="benefit-header">
+          <span class="benefit-num">メリット 03</span>
+          <h3 class="benefit-title">【プロの「介助・運用」技術】事故「ゼロ」・クレーム「ゼロ」の現場力</h3>
+        </div>
+        <div class="benefit-detail-grid">
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 特殊環境での安全操作ノウハウ</div>
+            <div class="benefit-detail-desc">階段の2人介助法（および1人での安全昇降）、急坂での後ろ向き降下、小さな前輪が取られやすい砂利道での後ろ向き牽引など、プロが使う「体全体を使った」操作技術を徹底レクチャー。</div>
+          </div>
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 特殊機材の安全活用スキル</div>
+            <div class="benefit-detail-desc">寝たきりの方でも、50kg以下の患者であれば1人でも安全に抱えて運べる「ベルカ担架」の使用方法、脊椎損傷（骨折等）の患者の体位を変えずにすくい上げる「スクープストレッチャー」の正しい手順を学びます。</div>
+          </div>
+          <div class="benefit-detail-item">
+            <div class="benefit-detail-title">■ 徹底された「1動作1消毒」の感染症対策</div>
+            <div class="benefit-detail-desc">スタッフと利用者を徹底的に守るため、防護エプロン・二重手袋の正しい着脱手順と衛生管理技術を伝授します。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 講座開発者紹介 -->
+  <section class="section-padding developer-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">講座開発者紹介</h2>
+      </div>
+
+      <div class="developer-card">
+        <div class="developer-img-box">
+          <img src="https://lh3.googleusercontent.com/d/1_NJ5R2-UBM651_mf8peXU2yBNp_zjLF1" alt="佐藤 憲一" class="developer-photo" referrerpolicy="no-referrer">
+          <div class="developer-name">佐藤 憲一</div>
+          <div class="developer-title">アポロ介護タクシー 代表</div>
+        </div>
+        <div>
+          <div class="developer-tags">
+            <span class="dev-tag">トラベルヘルパー</span>
+            <span class="dev-tag">介護職員初任者研修</span>
+            <span class="dev-tag">メディア掲載多数</span>
+          </div>
+          <p class="developer-bio">
+            2020年、コロナ禍という激動の時代に愛知県瀬戸市にて「アポロ介護タクシー」を開業。トラベルヘルパーや介護職員初任者研修の資格を持ち、ただの移動手段ではなく「誰もが旅や外出を諦めない社会」を目指して活動をスタートさせました。<br><br>
+            特筆すべきは、2021年4月から2023年5月までの約2年間、名古屋市からの強い要請に応じ、民間介護タクシー事業者として<strong>「新型コロナウイルス感染者（車いす・寝たきり含む）の搬送業務」に専従・協力した実績</strong>です。救急搬送体制が極限まで逼迫する中、防護服を身にまとい、高い感染リスクと向き合いながら地域医療の最前線を民間救急として下支えしました。<br><br>
+            この功績は中日新聞の一面掲載や、テレビ愛知のドキュメンタリー番組をはじめとする数多くの主要メディアで広く特集され、非常に高い社会的評価を獲得しています。本講座は、その極限の搬送現場で培われた「感染対策」「安全管理」、そして公共交通としての「絶対的な法令遵守ルール」を、すべての経営者が自社に落とし込めるよう体系化したものです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. クロージング ＆ 唯一のアクションエリア（CTA） -->
+  <section id="survey" class="closing-section">
+    <div class="container">
+      <h2 class="closing-title">貴社の新事業準備と健全な経営基盤づくりを。<br>まずは現在の課題を可視化しませんか？</h2>
+      <p class="closing-desc">
+        新事業として参入するための準備はどこまで整っているか。そして、立ち上げ後も行政処分や事故、顧客不足を回避し、持続可能な経営を行うために何が不足しているのか。<br><br>
+        簡単な「はい」「いいえ」のアンケートに答えるだけで、貴社が今、良好な会社運営を進めるために必要な「強化ポイント（ニーズ）」が瞬時に可視化されます。自社の未来を守り、新たな収益の柱を作るための現在地チェックとして、ぜひご回答ください。
+      </p>
+      <div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe7ShPFTeUFo7eYsiOxD3-cp8X7FzEMujlbMyQP8zd7kyyH1A/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-cta">無料・約1分｜自社の課題と強みがわかる「ニーズ判定アンケート」に回答する ➔</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; アポロ介護タクシー All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
